@@ -156,3 +156,18 @@ p.warn { color: #f0cc5a; }
 .about a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .about a:hover { color: var(--accent-2); }
 .about .about-note { color: var(--muted); font-size: 12px; margin: 0; }
+
+/* KerCom SysTray */
+.tray-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #4cc76a; margin-left: 4px; vertical-align: middle; }
+.tray-dot[hidden] { display: none; }
+.tray-box p { margin: 0 0 16px; }
+.switch-row { display: flex; align-items: center; gap: 10px; cursor: pointer; margin: 0 0 12px; }
+.switch { position: relative; display: inline-block; width: 40px; height: 22px; flex: none; }
+.switch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; z-index: 1; }
+.switch i { position: absolute; inset: 0; border-radius: 11px; background: #3a3f46; transition: background .15s; }
+.switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch input:checked + i { background: #4cc76a; }
+.switch input:checked + i::after { transform: translateX(18px); }
+.switch input:focus-visible + i { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.tray-check { display: flex; gap: 8px; align-items: center; cursor: pointer; margin-left: 50px; }
+.tray-check:has(input:disabled) { opacity: .45; cursor: default; }

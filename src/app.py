@@ -10,15 +10,20 @@ import re
 import secrets
 import sys
 import threading
+import time
 import traceback
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+if "--tray" in sys.argv:   # KerCom-Tray: nur der Infobereich-Begleiter, kein Fenster
+    import kercom_tray
+    sys.exit(kercom_tray.run(sys.argv[1:]))
 
 import theme
 from exe_assets import AssetError, KercomExe
 from kercom_install import Installation, OVERLAY_CSS, is_running, stop_kercom, read_places, write_places
 
 APP_NAME = "KerCom Patcher"
-APP_VERSION = "5.0.0-alpha"
+APP_VERSION = "5.0.1-alpha"
 
 
 def resource_dir():
@@ -294,6 +299,16 @@ def api_open_url(body):
     return dict(ok=True)
 
 
+def api_tray_status(_):
+    import kercom_tray
+    return kercom_tray.status()
+
+
+def api_tray_set(body):
+    import kercom_tray
+    return kercom_tray.enable(bool(body.get("on")), bool(body.get("with_kercom")))
+
+
 def api_open_dir(_):
     os.startfile(S.inst.dir)
     return dict(ok=True)
@@ -305,6 +320,7 @@ API = {
     "profile/import": api_profile_import, "profile/export": api_profile_export,
     "choose_dir": api_choose_dir, "choose_original": api_choose_original, "stop": api_stop, "apply": api_apply, "restore": api_restore,
     "dismiss_notice": api_dismiss_notice, "start": api_start, "open_dir": api_open_dir, "open_url": api_open_url,
+    "tray/status": api_tray_status, "tray/set": api_tray_set,
 }
 
 

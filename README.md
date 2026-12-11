@@ -4,7 +4,7 @@ Passt das Ingame-Overlay von **KerCom** an.
 
 Links Farben, Größen und Anzeigen einstellen, rechts sofort die Vorschau sehen, mit einem Klick in KerCom übernehmen.
 
-> **Status: Alpha (5.0.0).** Nur das Aussehen des Overlays wird verändert; alle KerCom-Funktionen
+> **Status: Alpha (5.0.1).** Nur das Aussehen des Overlays wird verändert; alle KerCom-Funktionen
 > (Login, Funk, Plugins, Overlay ingame anordnen …) bleiben unverändert.
 
 ## Benutzen
@@ -30,6 +30,16 @@ Profile lassen sich als `.json` exportieren und in der Orga teilen.
 
 Im Vorschau-Modus **Anordnen** lassen sich die Kacheln verschieben. Die Anordnung bleibt beim Wechsel der Szenarien erhalten
 und wird mit „Änderungen übernehmen“ in KerComs Einstellungen gespeichert (nur die Plätze, sonst nichts). Ingame anordnen geht weiterhin.
+
+## KerCom SysTray
+
+Knopf **KerCom SysTray** unten im Patcher → Schalter an: KerCom startet dann immer im Infobereich neben der Uhr
+statt in der Taskleiste, auch `_` legt es dorthin. Klick auf das Symbol öffnet KerCom, X beendet es wie gewohnt.
+Optional: „KerCom beim Windows-Start mitstarten“.
+
+Dafür läuft ein kleiner Begleiter im Hintergrund (`%LOCALAPPDATA%\KerCom-Patcher\KerCom-Tray.exe`, Autostart-Eintrag
+„KerCom-Tray“). KerCom selbst wird dafür nicht verändert, das Overlay wird nicht angefasst.
+Schalter aus (oder Rechtsklick aufs Symbol → „KerCom SysTray ausschalten“) entfernt beides wieder.
 
 ## Was beim Übernehmen passiert
 

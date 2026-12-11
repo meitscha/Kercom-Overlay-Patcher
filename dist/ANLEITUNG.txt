@@ -31,6 +31,12 @@ Nach einem KerCom-Update
 Profile teilen
   "Exportieren" speichert dein Profil als .json-Datei. Andere können es mit "Importieren" laden.
 
+KerCom SysTray (KerCom im Infobereich neben der Uhr)
+  Unten auf "KerCom SysTray" klicken und den Schalter einschalten. KerCom startet dann immer
+  im Infobereich statt in der Taskleiste, auch "_" legt es dorthin. Klick auf das Symbol öffnet
+  KerCom, X beendet es wie gewohnt. Ausschalten: Schalter aus oder Rechtsklick aufs Symbol.
+
 Wo liegt was?
   KerCom:               %LOCALAPPDATA%\KerCom
   Profile/Einstellungen: %APPDATA%\KerCom-Patcher
+  KerCom SysTray:        %LOCALAPPDATA%\KerCom-Patcher

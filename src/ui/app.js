@@ -503,6 +503,37 @@ $("btn-restore").onclick = async () => {
 };
 $("btn-open-dir").onclick = () => api("open_dir").catch(fail);
 
+// ---------------- KerCom SysTray ----------------
+async function trayStatus() {
+  try {
+    const t = await api("tray/status");
+    $("tray-dot").hidden = !t.on;
+    return t;
+  } catch { return null; }
+}
+$("btn-tray").onclick = async () => {
+  const t = await trayStatus();
+  if (!t) return;
+  const on = el("input", { type: "checkbox", checked: t.on });
+  const withKc = el("input", { type: "checkbox", checked: t.with_kercom, disabled: !t.on });
+  const save = async () => {
+    on.disabled = withKc.disabled = true;
+    try {
+      const r = await api("tray/set", { on: on.checked, with_kercom: withKc.checked });
+      on.checked = r.on; withKc.checked = r.with_kercom;
+      $("tray-dot").hidden = !r.on;
+    } catch (err) { fail(err); }
+    on.disabled = false; withKc.disabled = !on.checked;
+  };
+  on.onchange = save; withKc.onchange = save;
+  await modal("KerCom SysTray", el("div", { className: "tray-box" },
+    el("p", { textContent: "KerCom startet im Infobereich neben der Uhr statt in der Taskleiste. Ein Klick auf das KerCom-Symbol öffnet es." }),
+    el("label", { className: "switch-row" }, el("span", { className: "switch" }, on, el("i")), el("b", { textContent: "KerCom SysTray" })),
+    el("label", { className: "tray-check" }, withKc, el("span", { textContent: "KerCom beim Windows-Start mitstarten" }))),
+  [["Schließen", true, "btn-primary"]]);
+  trayStatus();
+};
+
 // ---------------- Info ----------------
 const LINKS = [
   ["Homepage", "https://www.kerberos.navy", "www.kerberos.navy"],
@@ -527,6 +558,7 @@ $("btn-about").onclick = () => {
 setInterval(async () => {
   if (!$("modal").hidden) return;
   try { renderStatus((await api("status")).status); } catch { /* egal */ }
+  trayStatus();
 }, 5000);
 
 // ---------------- Start ----------------
@@ -542,5 +574,6 @@ setInterval(async () => {
     setScenario("normal");
     renderStatus(d.status);
     fitStage();
+    trayStatus();
   } catch (err) { fail(err); }
 })();
