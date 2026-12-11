@@ -15,10 +15,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import theme
 from exe_assets import AssetError, KercomExe
-from kercom_install import Installation, OVERLAY_CSS, is_running, stop_kercom
+from kercom_install import Installation, OVERLAY_CSS, is_running, stop_kercom, read_places, write_places
 
 APP_NAME = "KerCom Patcher"
-APP_VERSION = "0.1.0-alpha"
+APP_VERSION = "0.1.1-alpha"
 
 
 def resource_dir():
@@ -133,7 +133,7 @@ def api_init(_):
         last, values = "Original", theme.defaults()
     return dict(app=APP_NAME, version=APP_VERSION, settings=theme.SETTINGS, defaults=theme.defaults(),
                 builtins=list(theme.BUILTIN), profiles=list_profiles(), current=dict(name=last, values=values),
-                status=S.status(), desktop=S.window is not None)
+                places=read_places(), status=S.status(), desktop=S.window is not None)
 
 
 def api_css(body):
@@ -249,6 +249,11 @@ def api_apply(body):
             return dict(running=True)
         values = theme.clean(body.get("values"))
         res = S.inst.apply(values)
+        if body.get("places"):
+            try:
+                res["places"] = bool(write_places(body["places"]))
+            except AssetError as e:
+                res["places_error"] = str(e)
         S.cfg["applied"] = dict(profile=body.get("name"), version=res["version"], values=values)
         save_config(S.cfg)
         S.reset_preview()

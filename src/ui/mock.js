@@ -62,8 +62,11 @@
     leer: () => ({ ...base(), speakers: [], chat: [], situation: null, lifeSource: false }),
   };
 
+  // Plätze der Kacheln gelten für alle Szenarien (wie in KerCom) – Szenario-Wechsel setzt sie nicht zurück.
+  let places = base().places;
+  const withPlaces = (st) => ({ ...st, places: structuredClone(places) });
   let current = "normal";
-  let state = scenarios.normal();
+  let state = withPlaces(scenarios.normal());
   const view = () => ({ overlay: structuredClone(state) });
   const emit = () => {
     for (const id of listeners) callbacks.get(id)?.({ event: "view", id: 0, payload: view() });
@@ -73,13 +76,19 @@
     scenarios: Object.keys(scenarios),
     set(name) {
       current = name;
-      state = scenarios[name]();
+      state = withPlaces(scenarios[name]());
       emit();
     },
     patch(p) {
       Object.assign(state, p);
       emit();
     },
+    setPlaces(p) {
+      places = structuredClone(p);
+      state.places = structuredClone(p);
+      emit();
+    },
+    onPlaces: null,
     get state() {
       return state;
     },
@@ -104,8 +113,10 @@
           if (args.event === "view") listeners.push(args.handler);
           return args.handler;
         case "set_overlay_place":
-          state.places[args.part] = { x: args.x, y: args.y };
+          places[args.part] = { x: args.x, y: args.y };
+          state.places = structuredClone(places);
           emit();
+          window.__preview.onPlaces?.(structuredClone(places));
           return null;
         case "arrange_overlay":
           state.arranging = args.on;

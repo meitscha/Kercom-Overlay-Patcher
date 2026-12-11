@@ -114,6 +114,8 @@ main { display: grid; grid-template-columns: 380px 1fr; min-height: 0; }
 .stage-empty { text-align: center; color: var(--muted); max-width: 520px; }
 .stage-empty b { color: var(--text); }
 .preview-hint { margin: 0; color: var(--muted); font-size: 12px; text-align: center; }
+.places-hint { color: #f0cc5a; }
+p.warn { color: #f0cc5a; }
 
 /* ---- Fuß ---- */
 .bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 16px; background: var(--panel); border-top: 1px solid var(--line); }

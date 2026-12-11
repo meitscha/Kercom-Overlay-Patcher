@@ -4,7 +4,7 @@ const TOKEN = document.querySelector('meta[name="kp-token"]').content;
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
   const e = Object.assign(document.createElement(tag), props);
-  for (const k of kids) e.append(k);
+  for (const k of kids) if (k != null) e.append(k);
   return e;
 };
 
@@ -278,6 +278,11 @@ function setScenario(id) {
 }
 $("kc-size").onchange = () => S.ovReady && ovWin().__preview?.patch({ textSize: $("kc-size").value });
 
+function renderPlacesHint() {
+  const h = $("places-hint");
+  if (h) h.hidden = !S.placesMoved;
+}
+
 let cssTimer = 0, cssSeq = 0;
 function queueCss() {
   clearTimeout(cssTimer);
@@ -296,6 +301,9 @@ async function applyCss() {
 ov.addEventListener("load", () => {
   S.ovReady = !!ovWin().__preview;
   if (!S.ovReady) return;
+  // Anordnung: kommt aus KerCom, bleibt über Szenario-Wechsel und Neuladen erhalten
+  if (S.places) ovWin().__preview.setPlaces(S.places);
+  ovWin().__preview.onPlaces = (p) => { S.places = p; S.placesMoved = true; renderPlacesHint(); };
   setScenario(S.scenario);
   applyCss();
 });
@@ -443,6 +451,8 @@ async function afterChange(title, res, applied) {
   const lines = [];
   if (applied) lines.push("Das angepasste Overlay ist jetzt in KerCom eingebaut.");
   else lines.push("KerCom ist wieder im Originalzustand.");
+  if (res.places) lines.push("Die Anordnung der Kacheln wurde in KerCom gespeichert.");
+  if (res.places_error) lines.push(el("p", { className: "warn", textContent: "Anordnung nicht gespeichert: " + res.places_error }));
   if (res.backup) lines.push(el("p", {}, "Die vorherige Programmdatei wurde gesichert als ", el("code", { textContent: res.backup }), "."));
   if (res.removed?.length) lines.push(`Ältere Sicherungen entfernt: ${res.removed.length} (es bleiben die letzten 3 und die Original-EXE).`);
   const r = await modal(title, lines, [["Schließen", false], ["KerCom starten", true, "btn-primary"]]);
@@ -457,14 +467,17 @@ async function applyValues(values, profileName) {
     el("ul", {},
       el("li", { textContent: "Die aktuelle kercom.exe wird umbenannt in kercom_old_<Datum>.exe (Sicherung)." }),
       el("li", { textContent: "Die angepasste kercom.exe wird in den KerCom-Ordner kopiert." }),
-      el("li", { textContent: "Nur das Aussehen des Overlays ändert sich, alles andere bleibt wie es ist." })),
+      el("li", { textContent: "Nur das Aussehen des Overlays ändert sich, alles andere bleibt wie es ist." }),
+      S.placesMoved ? el("li", { textContent: "Deine Anordnung der Kacheln aus der Vorschau wird in KerCom gespeichert." }) : null),
   ], [["Abbrechen", false], ["Übernehmen", true, "btn-primary"]]);
   if (!r) return;
   try {
     if (!(await ensureStopped())) return;
     busy("Wird übernommen", "KerCom wird angepasst und geprüft …");
-    let d = await api("apply", { name: profileName, values });
-    if (d.running) { unbusy(); if (!(await ensureStopped())) return; busy("Wird übernommen", "…"); d = await api("apply", { name: profileName, values }); }
+    const body = { name: profileName, values, places: S.placesMoved ? S.places : null };
+    let d = await api("apply", body);
+    if (d.running) { unbusy(); if (!(await ensureStopped())) return; busy("Wird übernommen", "…"); d = await api("apply", body); }
+    if (d.result?.places) { S.placesMoved = false; renderPlacesHint(); }
     unbusy();
     renderStatus(d.status);
     await afterChange("Fertig!", d.result, true);
@@ -503,6 +516,7 @@ setInterval(async () => {
     Object.assign(S, { settings: d.settings, defaults: d.defaults, builtins: d.builtins, profiles: d.profiles, desktop: d.desktop });
     $("app-version").textContent = d.version;
     S.name = d.current.name; S.saved = { ...d.current.values };
+    S.places = d.places || null; S.placesMoved = false;
     buildSettings(); buildScenarios(); fillProfiles();
     setValues(d.current.values);
     setScenario("normal");

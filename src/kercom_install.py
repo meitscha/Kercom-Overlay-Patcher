@@ -43,6 +43,64 @@ def stop_kercom(timeout=8.0) -> bool:
     return not is_running()
 
 
+PARTS = ("speakers", "group", "chat")
+
+
+def settings_path():
+    """KerComs eigene Einstellungen (dort speichert KerCom auch die Plätze der Overlay-Kacheln)."""
+    return os.environ.get("KP_KERCOM_SETTINGS") or os.path.join(
+        os.environ.get("APPDATA", ""), "navy.kerberos.kercom", "settings.json")
+
+
+def clean_places(places):
+    out = {}
+    for part in PARTS:
+        p = (places or {}).get(part)
+        if not isinstance(p, dict):
+            return None
+        try:
+            x, y = float(p["x"]), float(p["y"])
+        except (KeyError, TypeError, ValueError):
+            return None
+        out[part] = {"x": min(max(x, 0.0), 1.0), "y": min(max(y, 0.0), 1.0)}
+    return out
+
+
+def read_places():
+    """Aktuelle Plätze aus KerCom – None, wenn nicht lesbar."""
+    try:
+        import json
+        with open(settings_path(), encoding="utf-8") as f:
+            return clean_places(json.load(f)["overlay"]["places"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def write_places(places):
+    """Plätze in KerComs settings.json eintragen, alles andere bleibt unverändert. KerCom muss beendet sein."""
+    import json
+    places = clean_places(places)
+    if places is None:
+        raise AssetError("Ungültige Anordnung.")
+    if is_running():
+        raise AssetError("KerCom läuft noch – die Anordnung kann nur bei beendetem KerCom gespeichert werden.")
+    path = settings_path()
+    try:
+        with open(path, "rb") as f:
+            raw = f.read()
+        data = json.loads(raw.decode("utf-8"))
+        data["overlay"]["places"]  # noqa: B018 – muss existieren
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        raise AssetError(f"KerComs Einstellungen konnten nicht gelesen werden:\n{e}") from e
+    data["overlay"]["places"] = places
+    with open(path + ".kercom-patcher-backup", "wb") as f:
+        f.write(raw)
+    with open(path + ".kcp-tmp", "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(data, indent=2, ensure_ascii=False))
+    os.replace(path + ".kcp-tmp", path)
+    return places
+
+
 def _sha(data):
     return hashlib.sha256(data).hexdigest()
 

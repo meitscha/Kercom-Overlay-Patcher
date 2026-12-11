@@ -3,7 +3,7 @@
 Passt das Ingame-Overlay von **KerCom** an – ohne Code-Kenntnisse.
 Links Farben, Größen und Anzeigen einstellen, rechts sofort die Vorschau sehen, mit einem Klick in KerCom übernehmen.
 
-> **Status: Alpha (0.1.0).** Nur das Aussehen des Overlays wird verändert; alle KerCom-Funktionen
+> **Status: Alpha (0.1.1).** Nur das Aussehen des Overlays wird verändert; alle KerCom-Funktionen
 > (Login, Funk, Plugins, Overlay ingame anordnen …) bleiben unverändert.
 
 ## Benutzen
@@ -26,6 +26,9 @@ Ausführlich: [ANLEITUNG.txt](ANLEITUNG.txt)
 | Anzeigen | Zustandstext, HP-Balken, Funkkreis-Name, Funkkreis-Kürzel (im Anordnen-Modus immer sichtbar) |
 
 Profile lassen sich als `.json` exportieren und in der Orga teilen.
+
+Im Vorschau-Modus **Anordnen** lassen sich die Kacheln verschieben. Die Anordnung bleibt beim Wechsel der Szenarien erhalten
+und wird mit „Änderungen übernehmen“ in KerComs Einstellungen gespeichert (nur die Plätze, sonst nichts). Ingame anordnen geht weiterhin.
 
 ## Was beim Übernehmen passiert
 
