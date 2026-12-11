@@ -8,7 +8,7 @@ Links Farben, Größen und Anzeigen einstellen, rechts sofort die Vorschau sehen
 
 ## Benutzen
 
-1. [`dist/KerCom-Patcher.exe`](dist/KerCom-Patcher.exe) herunterladen (*Download raw file*) und starten.
+1. `KerCom-Patcher.exe` aus den [Releases](https://github.com/meitscha/Kercom-Overlay-Patcher/releases) herunterladen und starten.
    Windows warnt evtl. („Unbekannter Herausgeber“), weil das Programm nicht signiert ist →
    *Weitere Informationen* → *Trotzdem ausführen*.
 2. Einstellen, Vorschau prüfen, als Profil speichern.
