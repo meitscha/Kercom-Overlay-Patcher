@@ -6,7 +6,7 @@ Links Farben, Größen und Anzeigen einstellen, rechts sofort die Vorschau sehen
 
 ![KerCom Patcher: links die Einstellungen, rechts die Vorschau des Overlays im Modus „Anordnen“](docs/screenshot.png)
 
-> **Status: Alpha (6.0.0).** Nur das Aussehen des Overlays wird verändert; alle KerCom-Funktionen
+> **Status: Beta (1.0.0).** Nur das Aussehen des Overlays wird verändert; alle KerCom-Funktionen
 > (Login, Funk, Plugins, Overlay ingame anordnen …) bleiben unverändert.
 
 ## Benutzen
@@ -19,7 +19,7 @@ Links Farben, Größen und Anzeigen einstellen, rechts sofort die Vorschau sehen
 
 Ausführlich: [ANLEITUNG.txt](ANLEITUNG.txt)
 
-### Einstellbar (Alpha)
+### Einstellbar
 
 | Gruppe | Einstellungen |
 |---|---|

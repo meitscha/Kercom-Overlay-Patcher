@@ -23,7 +23,7 @@ from exe_assets import AssetError, KercomExe
 from kercom_install import Installation, OVERLAY_CSS, is_running, stop_kercom, read_places, write_places
 
 APP_NAME = "KerCom Patcher"
-APP_VERSION = "6.0.0-alpha"
+APP_VERSION = "1.0.0-beta"
 
 
 def resource_dir():

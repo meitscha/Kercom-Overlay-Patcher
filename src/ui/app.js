@@ -386,7 +386,7 @@ $("bg").onchange = () => {
 };
 $("bg-file").onchange = () => {
   const f = $("bg-file").files[0];
-  if (!f) { $("bg").value = "space"; return; }
+  if (!f) { $("bg").value = "sc"; $("bg").onchange(); return; }
   if (bgUrl) URL.revokeObjectURL(bgUrl);
   bgUrl = URL.createObjectURL(f);
   $("stage").className = "stage";

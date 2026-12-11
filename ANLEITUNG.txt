@@ -1,4 +1,4 @@
-KERCOM PATCHER (Alpha) – Overlay nach eigenem Geschmack
+KERCOM PATCHER (Beta) – Overlay nach eigenem Geschmack
 =======================================================
 
 Was macht das Programm?
