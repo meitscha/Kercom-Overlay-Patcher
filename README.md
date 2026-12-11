@@ -3,7 +3,7 @@
 Passt das Ingame-Overlay von **KerCom** an – ohne Code-Kenntnisse.
 Links Farben, Größen und Anzeigen einstellen, rechts sofort die Vorschau sehen, mit einem Klick in KerCom übernehmen.
 
-> **Status: Alpha (0.1.1).** Nur das Aussehen des Overlays wird verändert; alle KerCom-Funktionen
+> **Status: Alpha (5.0.0).** Nur das Aussehen des Overlays wird verändert; alle KerCom-Funktionen
 > (Login, Funk, Plugins, Overlay ingame anordnen …) bleiben unverändert.
 
 ## Benutzen

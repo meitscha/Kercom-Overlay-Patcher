@@ -139,3 +139,20 @@ p.warn { color: #f0cc5a; }
 .busy { display: flex; align-items: center; gap: 10px; color: var(--muted); }
 .busy::before { content: ""; width: 16px; height: 16px; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* Info-Knopf oben rechts */
+.about-btn {
+  margin-left: auto; width: 22px; height: 22px; flex: none; border-radius: 50%;
+  border: 1px solid #3a3f46; background: transparent; color: var(--muted);
+  font: italic 600 12px/1 Georgia, serif; cursor: pointer; opacity: .55;
+}
+.about-btn:hover, .about-btn:focus-visible { opacity: 1; color: var(--text); border-color: var(--muted); }
+.about { text-align: center; }
+.about .about-name { font-size: 20px; font-weight: 700; letter-spacing: .04em; margin: 0; }
+.about .about-name span { color: var(--accent); }
+.about .about-ver { color: var(--muted); margin: 2px 0 14px; }
+.about .about-by { margin: 0 0 14px; }
+.about .about-links { display: flex; flex-direction: column; gap: 6px; margin: 0 0 14px; }
+.about a { color: var(--text); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.about a:hover { color: var(--accent-2); }
+.about .about-note { color: var(--muted); font-size: 12px; margin: 0; }

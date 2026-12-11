@@ -18,7 +18,7 @@ from exe_assets import AssetError, KercomExe
 from kercom_install import Installation, OVERLAY_CSS, is_running, stop_kercom, read_places, write_places
 
 APP_NAME = "KerCom Patcher"
-APP_VERSION = "0.1.1-alpha"
+APP_VERSION = "5.0.0-alpha"
 
 
 def resource_dir():
@@ -282,6 +282,18 @@ def api_start(_):
     return dict(ok=True)
 
 
+ALLOWED_URLS = ("https://www.kerberos.navy", "https://discord.com/invite/kerberos")
+
+
+def api_open_url(body):
+    url = body.get("url")
+    if url not in ALLOWED_URLS:
+        raise AssetError("Unbekannter Link.")
+    import webbrowser
+    webbrowser.open(url)
+    return dict(ok=True)
+
+
 def api_open_dir(_):
     os.startfile(S.inst.dir)
     return dict(ok=True)
@@ -292,7 +304,7 @@ API = {
     "profile/load": api_profile_load, "profile/save": api_profile_save, "profile/delete": api_profile_delete,
     "profile/import": api_profile_import, "profile/export": api_profile_export,
     "choose_dir": api_choose_dir, "choose_original": api_choose_original, "stop": api_stop, "apply": api_apply, "restore": api_restore,
-    "dismiss_notice": api_dismiss_notice, "start": api_start, "open_dir": api_open_dir,
+    "dismiss_notice": api_dismiss_notice, "start": api_start, "open_dir": api_open_dir, "open_url": api_open_url,
 }
 
 

@@ -503,6 +503,26 @@ $("btn-restore").onclick = async () => {
 };
 $("btn-open-dir").onclick = () => api("open_dir").catch(fail);
 
+// ---------------- Info ----------------
+const LINKS = [
+  ["Homepage", "https://www.kerberos.navy", "www.kerberos.navy"],
+  ["Discord", "https://discord.com/invite/kerberos", "discord.com/invite/kerberos"],
+];
+$("btn-about").onclick = () => {
+  const link = ([label, url, text]) => {
+    const a = el("a", { href: url, textContent: text, title: url });
+    a.onclick = (e) => { e.preventDefault(); api("open_url", { url }).catch(fail); };
+    return el("div", {}, label + ": ", a);
+  };
+  modal("Info", el("div", { className: "about" },
+    el("p", { className: "about-name" }, "KerCom ", el("span", { textContent: "Patcher" })),
+    el("p", { className: "about-ver", textContent: "Version " + $("app-version").textContent }),
+    el("p", { className: "about-by", textContent: "designed by Meitscha" }),
+    el("div", { className: "about-links" }, ...LINKS.map(link)),
+    el("p", { className: "about-note", textContent: "Passt nur das Aussehen des KerCom-Overlays an." })),
+  [["Schließen", true, "btn-primary"]]);
+};
+
 // regelmäßig nachsehen, ob KerCom läuft
 setInterval(async () => {
   if (!$("modal").hidden) return;
