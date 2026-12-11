@@ -4,6 +4,8 @@ Passt das Ingame-Overlay von **KerCom** an.
 
 Links Farben, Größen und Anzeigen einstellen, rechts sofort die Vorschau sehen, mit einem Klick in KerCom übernehmen.
 
+![KerCom Patcher: links die Einstellungen, rechts die Vorschau des Overlays im Modus „Anordnen“](docs/screenshot.png)
+
 > **Status: Alpha (6.0.0).** Nur das Aussehen des Overlays wird verändert; alle KerCom-Funktionen
 > (Login, Funk, Plugins, Overlay ingame anordnen …) bleiben unverändert.
 
