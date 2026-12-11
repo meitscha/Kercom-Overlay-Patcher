@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="kp-token" content="__TOKEN__">
+<title>KerCom Patcher</title>
+<link rel="stylesheet" href="/ui/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">KerCom <span>Patcher</span> <small id="app-version"></small></div>
+  <div class="profile-bar">
+    <label for="profile">Profil</label>
+    <select id="profile"></select>
+    <span id="dirty" class="dirty" hidden title="Nicht gespeicherte Änderungen">● geändert</span>
+    <button id="btn-save" class="btn">Speichern</button>
+    <button id="btn-save-as" class="btn">Speichern unter …</button>
+    <button id="btn-delete" class="btn btn-ghost" title="Profil löschen">Löschen</button>
+    <span class="sep"></span>
+    <button id="btn-import" class="btn btn-ghost">Importieren</button>
+    <button id="btn-export" class="btn btn-ghost">Exportieren</button>
+  </div>
+</header>
+
+<div id="notice" class="notice" hidden></div>
+
+<main>
+  <aside class="settings">
+    <div id="groups"></div>
+    <button id="btn-reset-all" class="btn btn-ghost wide">Alles auf Original zurücksetzen</button>
+  </aside>
+
+  <section class="preview">
+    <div class="preview-bar">
+      <div class="seg" id="scenarios"></div>
+      <div class="preview-opts">
+        <label>Hintergrund
+          <select id="bg">
+            <option value="space">Weltraum</option>
+            <option value="dark">Dunkel</option>
+            <option value="light">Hell</option>
+            <option value="image">Eigenes Bild …</option>
+          </select>
+        </label>
+        <input type="file" id="bg-file" accept="image/*" hidden>
+        <label>Zoom
+          <select id="zoom">
+            <option value="1" selected>ganzer Bildschirm</option>
+            <option value="1.5">150 %</option>
+            <option value="2">200 %</option>
+            <option value="3">300 %</option>
+          </select>
+        </label>
+        <label title="Diese Einstellung gibt es in KerCom selbst (Einstellungen → Overlay)">KerCom-Schrift
+          <select id="kc-size">
+            <option value="small">klein</option>
+            <option value="normal" selected>normal</option>
+            <option value="large">groß</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="stage-wrap" id="stage-wrap">
+      <div class="sizer" id="sizer">
+        <div class="stage bg-space" id="stage">
+          <iframe id="ov" title="Overlay-Vorschau"></iframe>
+        </div>
+      </div>
+      <div class="stage-empty" id="stage-empty" hidden></div>
+    </div>
+    <p class="preview-hint">Vorschau bei 1920 × 1080 mit Testdaten. Im Modus „Anordnen“ kannst du die Kacheln verschieben – ingame machst du das wie gewohnt in KerCom.</p>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="status" id="status">Lade …</div>
+  <div class="actions">
+    <button id="btn-open-dir" class="btn btn-ghost" title="KerCom-Ordner öffnen">Ordner</button>
+    <button id="btn-restore" class="btn">Original wiederherstellen</button>
+    <button id="btn-apply" class="btn btn-primary">Änderungen übernehmen</button>
+  </div>
+</footer>
+
+<div id="modal" class="modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <h2 id="modal-title"></h2>
+    <div id="modal-body"></div>
+    <div class="modal-actions" id="modal-actions"></div>
+  </div>
+</div>
+
+<script src="/ui/app.js"></script>
+</body>
+</html>

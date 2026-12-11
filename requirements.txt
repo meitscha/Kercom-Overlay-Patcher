@@ -1,0 +1,4 @@
+pywebview>=6
+brotli
+pefile
+pyinstaller

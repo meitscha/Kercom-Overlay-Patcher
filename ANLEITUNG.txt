@@ -1,0 +1,36 @@
+KERCOM PATCHER (Alpha) – Overlay nach eigenem Geschmack
+=======================================================
+
+Was macht das Programm?
+  Du stellst Farben, Größen und Anzeigen des KerCom-Ingame-Overlays ein (z.B. dickere HP-Balken)
+  und baust sie mit einem Klick in dein KerCom ein. Nur das Aussehen ändert sich – Funk, Login,
+  Anordnen der Kacheln ingame usw. funktionieren wie gewohnt.
+
+So geht's
+  1. KerCom-Patcher.exe starten.
+     Beim ersten Mal meldet Windows evtl. "Der Computer wurde durch Windows geschützt" / "Unbekannter
+     Herausgeber". Das liegt daran, dass das Programm nicht signiert ist:
+     "Weitere Informationen" -> "Trotzdem ausführen".
+  2. Links einstellen, rechts siehst du sofort die Vorschau.
+     Oben über der Vorschau: Szenarien (Countdown, Ready Check, Anordnen ...), Hintergrund, Zoom.
+  3. "Speichern unter ..." sichert deine Einstellungen als Profil.
+  4. "Änderungen übernehmen" baut das Design in KerCom ein.
+     Läuft KerCom noch, fragt der Patcher, ob er es beenden soll.
+  5. Fertig – KerCom starten.
+
+Sicherheit
+  - Die alte kercom.exe wird nicht gelöscht, sondern umbenannt in kercom_old_<Datum>.exe
+    (die letzten 3 bleiben). Zusätzlich wird die unveränderte Original-EXE als
+    kercom_original_<Version>.exe aufbewahrt.
+  - "Original wiederherstellen" macht alles rückgängig.
+
+Nach einem KerCom-Update
+  Das Update ersetzt die kercom.exe, das Overlay ist dann wieder Standard.
+  Patcher öffnen -> oben erscheint "... erneut anwenden" -> klicken. Fertig.
+
+Profile teilen
+  "Exportieren" speichert dein Profil als .json-Datei. Andere können es mit "Importieren" laden.
+
+Wo liegt was?
+  KerCom:               %LOCALAPPDATA%\KerCom
+  Profile/Einstellungen: %APPDATA%\KerCom-Patcher
