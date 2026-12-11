@@ -57,7 +57,6 @@
       ...base(),
       call: { countdown: null, question: null, answered: true, lead: { ready: 4, asked: 6, running: false, missed: ["Vex", "Nyx"], more: 0 } },
     }),
-    schreiben: () => ({ ...base(), writing: true }),
     anordnen: () => ({ ...base(), arranging: true }),
     leer: () => ({ ...base(), speakers: [], chat: [], situation: null, lifeSource: false }),
   };

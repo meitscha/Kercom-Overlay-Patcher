@@ -254,7 +254,7 @@ $("btn-reset-all").onclick = () => setValues({ ...S.defaults });
 // ---------------- Vorschau ----------------
 const SCENARIOS = [
   ["normal", "Normal"], ["countdown", "Countdown"], ["readycheck", "Ready Check"], ["bereit", "Bereit"],
-  ["leitung", "Leitung"], ["schreiben", "Chat schreiben"], ["anordnen", "Anordnen"], ["leer", "Leer"],
+  ["leitung", "Leitung"], ["anordnen", "Anordnen"], ["leer", "Leer"],
 ];
 const ov = $("ov");
 const ovWin = () => ov.contentWindow;
@@ -277,6 +277,59 @@ function setScenario(id) {
   }
 }
 $("kc-size").onchange = () => S.ovReady && ovWin().__preview?.patch({ textSize: $("kc-size").value });
+
+// Countdown & Ready Check: KerCom blendet den Block beim Anordnen aus. In der Vorschau zeigen wir
+// dort einen Platzhalter, den man ziehen kann – der Platz landet in den Einstellungen (call_x / call_y).
+function addCallPlaceholder() {
+  const d = ov.contentDocument;
+  if (!d || d.getElementById("kp-call-ph")) return;
+  const st = d.createElement("style");
+  st.textContent = `
+    #kp-call-ph { display: none; }
+    body.arranging #kp-call-ph { display: flex; outline: 2px dashed var(--ov-text); background: #0000008c;
+      padding: 6px 14px; min-width: 16em; cursor: grab; pointer-events: auto; user-select: none; }
+    body.arranging #kp-call-ph.dragging { cursor: grabbing; outline-color: var(--ov-accent); }
+    #kp-call-ph .kp-sub { color: var(--ov-muted); font-size: .8em; margin: 0; }`;
+  d.head.append(st);
+  const ph = d.createElement("div");
+  ph.id = "kp-call-ph";
+  ph.className = "ov-call";
+  ph.innerHTML = '<p class="ov-label">Countdown / Ready Check</p><p class="kp-sub">Platz nur über den Patcher</p>';
+  d.body.append(ph);
+  const w = ovWin();
+  let drag = null;
+  ph.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    e.preventDefault();
+    const r = ph.getBoundingClientRect();
+    drag = { dx: e.clientX - (r.left + r.width / 2), dy: e.clientY - r.top, w: r.width, h: r.height };
+    ph.setPointerCapture(e.pointerId);
+    ph.classList.add("dragging");
+  });
+  ph.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const cx = Math.min(Math.max(e.clientX - drag.dx, drag.w / 2), w.innerWidth - drag.w / 2);
+    const top = Math.min(Math.max(e.clientY - drag.dy, 0), w.innerHeight - drag.h);
+    ph.style.left = `${cx}px`;
+    ph.style.top = `${top}px`;
+  });
+  const end = (e) => {
+    if (!drag) return;
+    drag = null;
+    ph.classList.remove("dragging");
+    if (ph.hasPointerCapture(e.pointerId)) ph.releasePointerCapture(e.pointerId);
+    const r = ph.getBoundingClientRect();
+    const round = (v, s) => Math.round(v / s.step) * s.step;
+    const sx = S.settings.find((s) => s.id === "call_x"), sy = S.settings.find((s) => s.id === "call_y");
+    const x = Math.min(Math.max(round(((r.left + r.width / 2) / w.innerWidth) * 100, sx), sx.min), sx.max);
+    const y = Math.min(Math.max(round((r.top / w.innerHeight) * 100, sy), sy.min), sy.max);
+    ph.style.left = ph.style.top = "";
+    S.values.call_x = x;
+    setValue("call_y", y);
+  };
+  ph.addEventListener("pointerup", end);
+  ph.addEventListener("pointercancel", end);
+}
 
 function renderPlacesHint() {
   const h = $("places-hint");
@@ -304,6 +357,7 @@ ov.addEventListener("load", () => {
   // Anordnung: kommt aus KerCom, bleibt über Szenario-Wechsel und Neuladen erhalten
   if (S.places) ovWin().__preview.setPlaces(S.places);
   ovWin().__preview.onPlaces = (p) => { S.places = p; S.placesMoved = true; renderPlacesHint(); };
+  addCallPlaceholder();
   setScenario(S.scenario);
   applyCss();
 });
@@ -528,7 +582,7 @@ $("btn-tray").onclick = async () => {
   on.onchange = save; withKc.onchange = save;
   await modal("KerCom SysTray", el("div", { className: "tray-box" },
     el("p", { textContent: "KerCom startet im Infobereich neben der Uhr statt in der Taskleiste. Ein Klick auf das KerCom-Symbol öffnet es." }),
-    el("label", { className: "switch-row" }, el("span", { className: "switch" }, on, el("i")), el("b", { textContent: "KerCom SysTray" })),
+    el("label", { className: "switch-row" }, el("span", { className: "switch" }, on, el("span")), el("b", { textContent: "KerCom SysTray" })),
     el("label", { className: "tray-check" }, withKc, el("span", { textContent: "KerCom beim Windows-Start mitstarten" }))),
   [["Schließen", true, "btn-primary"]]);
   trayStatus();

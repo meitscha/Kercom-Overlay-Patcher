@@ -4,7 +4,7 @@ Passt das Ingame-Overlay von **KerCom** an.
 
 Links Farben, Größen und Anzeigen einstellen, rechts sofort die Vorschau sehen, mit einem Klick in KerCom übernehmen.
 
-> **Status: Alpha (5.0.1).** Nur das Aussehen des Overlays wird verändert; alle KerCom-Funktionen
+> **Status: Alpha (6.0.0).** Nur das Aussehen des Overlays wird verändert; alle KerCom-Funktionen
 > (Login, Funk, Plugins, Overlay ingame anordnen …) bleiben unverändert.
 
 ## Benutzen
@@ -23,13 +23,15 @@ Ausführlich: [ANLEITUNG.txt](ANLEITUNG.txt)
 |---|---|
 | Farben | Akzent, lebt, bewusstlos, tot, Lage, Ready Check, bereit, nicht bereit, Text, Hintergrund + Deckkraft |
 | HP-Balken | **Höhe 2–16 px** (Original 4), Farben voll / verletzt / kritisch, leerer Teil |
-| Größen & Form | Schriftgröße, Kachelbreite, Rahmen, Ecken, Abstände, Countdown-Größe |
+| Größen & Form | Schriftgröße, Kachelbreite, Rahmen, Ecken, Abstände |
+| Countdown & Ready Check | Position (auch per Maus in der Vorschau), Countdown-Größe |
 | Anzeigen | Zustandstext, HP-Balken, Funkkreis-Name, Funkkreis-Kürzel (im Anordnen-Modus immer sichtbar) |
 
 Profile lassen sich als `.json` exportieren und in der Orga teilen.
 
-Im Vorschau-Modus **Anordnen** lassen sich die Kacheln verschieben. Die Anordnung bleibt beim Wechsel der Szenarien erhalten
-und wird mit „Änderungen übernehmen“ in KerComs Einstellungen gespeichert (nur die Plätze, sonst nichts). Ingame anordnen geht weiterhin.
+Im Vorschau-Modus **Anordnen** lassen sich die Kacheln und der Block für Countdown / Ready Check / Bereit / Leitung verschieben. Die Anordnung bleibt beim Wechsel der Szenarien erhalten
+und wird mit „Änderungen übernehmen“ in KerComs Einstellungen gespeichert (nur die Plätze, sonst nichts). Ingame anordnen geht für die Kacheln weiterhin. Der Platz des Countdown-/Ready-Check-Blocks gehört zum Profil
+(Gruppe „Countdown & Ready Check“) und lässt sich nur im Patcher einstellen, weil KerCom ihn selbst nicht anordnen lässt.
 
 ## KerCom SysTray
 

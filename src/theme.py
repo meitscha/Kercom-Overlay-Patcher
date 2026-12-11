@@ -1,7 +1,8 @@
 """Einstellungen des Overlays und daraus erzeugtes CSS.
 
-Das CSS wird an die Original-Overlay-CSS angehängt. Es überschreibt nur Farben, Größen
-und Sichtbarkeit innerhalb der Kacheln – nie Position, Anordnen-Modus oder Fensterverhalten.
+Das CSS wird an die Original-Overlay-CSS angehängt. Es überschreibt Farben, Größen und
+Sichtbarkeit innerhalb der Kacheln sowie den Platz des Countdown-/Ready-Check-Blocks (den
+KerCom selbst nicht anordnen lässt) – nie Anordnen-Modus oder Fensterverhalten.
 """
 import re
 
@@ -37,7 +38,11 @@ SETTINGS = [
     dict(id="border_width", group="Größen & Form", label="Rahmen links", type="range", default=3, min=0, max=10, step=1, unit="px"),
     dict(id="radius", group="Größen & Form", label="Ecken abrunden", type="range", default=0, min=0, max=14, step=1, unit="px"),
     dict(id="gap", group="Größen & Form", label="Abstand zwischen Kacheln", type="range", default=4, min=0, max=14, step=1, unit="px"),
-    dict(id="countdown_size", group="Größen & Form", label="Größe Countdown", type="range", default=9.5, min=4, max=18, step=0.5, unit="em"),
+
+    # ---- Countdown & Ready Check (ein gemeinsamer Block im Overlay) ----
+    dict(id="call_x", group="Countdown & Ready Check", label="Position waagerecht", hint="Mitte des Blocks; in der Vorschau unter „Anordnen“ auch per Maus", type="range", default=50, min=5, max=95, step=0.5, unit="%"),
+    dict(id="call_y", group="Countdown & Ready Check", label="Position von oben", hint="Oberkante des Blocks", type="range", default=16, min=0, max=90, step=0.5, unit="%"),
+    dict(id="countdown_size", group="Countdown & Ready Check", label="Größe Countdown", type="range", default=9.5, min=4, max=18, step=0.5, unit="em"),
 
     # ---- Anzeigen ----
     dict(id="show_state", group="Anzeigen", label="Zustandstext (lebt / bewusstlos / tot)", type="toggle", default=True),
@@ -126,6 +131,8 @@ def css(values) -> str:
         f" .ov-answered, .ov-lead, .ov-lead-missed, .ov-short, .ov-chat-input {{ border-radius: {r}px; }}",
         f".ov-hp, .ov-hp-fill {{ border-radius: {min(r, v['hp_height'] // 2)}px; }}",
         f".ov-countdown-picture {{ height: {v['countdown_size']}em; }}",
+        # Countdown & Ready Check: Platz des Blocks (Original: waagerecht mittig, 16 % von oben)
+        f".ov-call {{ left: {v['call_x']}%; top: {v['call_y']}%; }}",
     ]
     if not v["show_state"]:
         rules.append(f"{hide} .ov-person-state > span:not(.ov-person-secs) {{ display: none; }}")
@@ -139,7 +146,7 @@ def css(values) -> str:
     return "\n".join(rules) + "\n"
 
 
-REQUIRED_IN_ORIGINAL = ["--ov-accent", "--ov-alive", "--ov-down", ".ov-hp", ".ov-person", ".ov-group", ".ov-chat-line"]
+REQUIRED_IN_ORIGINAL = ["--ov-accent", "--ov-alive", "--ov-down", ".ov-hp", ".ov-person", ".ov-group", ".ov-chat-line", ".ov-call"]
 
 
 def check_original(original_css: str):
